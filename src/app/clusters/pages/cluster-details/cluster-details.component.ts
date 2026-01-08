@@ -43,7 +43,7 @@ import { ClusterNodepoolsComponent } from '../cluster-nodepools/cluster-nodepool
 import { BadgeModule } from 'primeng/badge';
 import { ClusterMetadataPageComponent } from '../cluster-metadata-page/cluster-metadata-page.component';
 import { ClusterResourceTableComponent } from '../../components/cluster-resource-table/cluster-resource-table.component';
-import { SidebarModule } from 'primeng/sidebar';
+import { DrawerModule } from 'primeng/drawer';
 import { ResourceV2DetailsComponent } from '../../../resourcesv2/components/resource-v2-details/resource-v2-details.component';
 import { SpinnerComponent } from '../../../shared/components';
 import { Tabs, TabsModule } from 'primeng/tabs';
@@ -53,6 +53,7 @@ import { Tabs, TabsModule } from 'primeng/tabs';
   templateUrl: './cluster-details.component.html',
   styleUrls: ['./cluster-details.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: true,
   imports: [
     TranslateModule,
     CommonModule,
@@ -76,7 +77,7 @@ import { Tabs, TabsModule } from 'primeng/tabs';
     ClusterNotificationsComponent,
     ClusterDeleteComponent,
     SpinnerComponent,
-    SidebarModule,
+    DrawerModule,
     ResourceV2DetailsComponent,
   ],
   providers: [ClusterService],
@@ -331,6 +332,12 @@ export class ClusterDetailsComponent implements OnInit, OnDestroy, AfterContentI
     try {
       const tab = this.tabs[this.activeTabIndex];
       this.location.replaceState(`cluster/${this.clusterId}`, tab?.query);
+
+      // Explicitly trigger change detection when a tab is activated
+      // This ensures the components in the selected tab are initialized
+      setTimeout(() => {
+        this.changeDetector.detectChanges();
+      }, 0);
     } catch {
       //ignoring
     }
@@ -340,7 +347,10 @@ export class ClusterDetailsComponent implements OnInit, OnDestroy, AfterContentI
     if (isPlatformBrowser(this.platformId)) {
       this.activeTabIndex = index;
       this.switchTab();
-      this.changeDetector.detectChanges();
+      // Use setTimeout to ensure the components in the tab are initialized after the tab change
+      setTimeout(() => {
+        this.changeDetector.detectChanges();
+      }, 0);
     }
   }
 

@@ -3,7 +3,7 @@
   <table class="mt-2">
     <tbody>
       <tr>
-        <td class="w-60">{{ 'pages.clusters.details.nodePools.createorupdate.form.name' | translate }}</td>
+        <td class="w-50">{{ 'pages.clusters.details.nodePools.createorupdate.form.name' | translate }}</td>
         <td class="text-lg font-bold">{{ nodepoolForm?.get('name')?.value }}</td>
       </tr>
       <tr>
@@ -12,53 +12,55 @@
       </tr>
       <tr>
         <td>{{ 'pages.clusters.details.nodePools.createorupdate.form.autoScale' | translate }}</td>
-        <td class="text-lg font-bold"><app-true-false [trueOrFalse]="nodepoolForm?.get('autoScale')?.value"></app-true-false></td>
+        <td class="text-lg font-bold"><app-true-false [trueOrFalse]="nodepoolForm?.get('autoscaling')?.get('enabled')?.value"></app-true-false></td>
       </tr>
-      @if (!nodepoolForm?.get('autoScale')?.value) {
+      @if (!nodepoolForm?.get('autoscaling')?.get('enabled')?.value) {
         <tr>
           <td>{{ 'pages.clusters.details.nodePools.createorupdate.form.nodes' | translate }}</td>
-          <td class="text-lg font-bold">{{ nodepoolForm?.get('minNodes')?.value }}</td>
+          <td class="text-lg font-bold">{{ nodepoolForm?.get('autoscaling')?.get('minReplicas')?.value }}</td>
         </tr>
       } @else {
         <tr>
           <td>{{ 'pages.clusters.details.nodePools.createorupdate.form.minNodes' | translate }}</td>
-          <td class="text-lg font-bold">{{ nodepoolForm?.get('minNodes')?.value }}</td>
+          <td class="text-lg font-bold">{{ nodepoolForm?.get('autoscaling')?.get('minReplicas')?.value }}</td>
         </tr>
         <tr>
           <td>{{ 'pages.clusters.details.nodePools.createorupdate.form.maxNodes' | translate }}</td>
-          <td class="text-lg font-bold">{{ nodepoolForm?.get('maxNodes')?.value }}</td>
+          <td class="text-lg font-bold">{{ nodepoolForm?.get('autoscaling')?.get('maxReplicas')?.value }}</td>
         </tr>
       }
 
       <tr>
         <td class="align-top">{{ 'pages.clusters.details.nodePools.createorupdate.form.priceCalculation' | translate }}</td>
-        @if (nodepoolForm?.get('autoScale')?.value) {
+        @if (nodepoolForm?.get('autoscaling')?.get('enabled')?.value) {
           <td>
             <div></div>
           </td>
         } @else {
           <td>
-            <div class="flex gap-3">
-              <span>{{ nodepoolForm?.get('minNodes')?.value }} nodes </span>
+            <div class="gap-3 flex">
+              <span>{{ nodepoolForm?.get('autoscaling')?.get('minReplicas')?.value }} nodes </span>
               <span>*</span>
               <span>{{ nodepoolForm?.get('price')?.value?.price | currency: 'NOK' : 'symbol-narrow' : '4.2-2' : 'no' }}</span>
             </div>
           </td>
         }
       </tr>
-      @if (nodepoolForm?.get('autoScale')?.value) {
+      @if (nodepoolForm?.get('autoscaling')?.get('enabled')?.value) {
         <tr>
           <td class="align-top">{{ 'pages.clusters.details.nodePools.createorupdate.form.estimatedPricePrMonth' | translate }}</td>
           <td>
-            <div class="flex gap-3 font-bold">
+            <div class="gap-3 font-bold flex">
               <span
                 >{{
-                  nodepoolForm?.get('price')?.value?.price * nodepoolForm?.get('minNodes')?.value | currency: 'NOK' : 'symbol-narrow' : '4.2-2' : 'no'
+                  nodepoolForm?.get('price')?.value?.price * nodepoolForm?.get('autoscaling')?.get('minReplicas')?.value
+                    | currency: 'NOK' : 'symbol-narrow' : '4.2-2' : 'no'
                 }}
               </span>
               <span>-</span>
               <span>{{
-                nodepoolForm?.get('price')?.value?.price * nodepoolForm?.get('maxNodes')?.value | currency: 'NOK' : 'symbol-narrow' : '4.2-2' : 'no'
+                nodepoolForm?.get('price')?.value?.price * nodepoolForm?.get('autoscaling')?.get('maxReplicas')?.value
+                  | currency: 'NOK' : 'symbol-narrow' : '4.2-2' : 'no'
               }}</span>
             </div>
           </td>
@@ -66,17 +68,17 @@
         <tr>
           <td class="align-top">{{ 'pages.clusters.details.nodePools.createorupdate.form.estimatedPricePrYear' | translate }}</td>
           <td>
-            <div class="flex gap-3 font-bold">
+            <div class="gap-3 font-bold flex">
               <span
                 >{{
-                  nodepoolForm?.get('price')?.value?.price * nodepoolForm?.get('minNodes')?.value * 12
+                  nodepoolForm?.get('price')?.value?.price * nodepoolForm?.get('autoscaling')?.get('minReplicas')?.value * 12
                     | currency: 'NOK' : 'symbol-narrow' : '4.2-2' : 'no'
                 }}
               </span>
               <span>-</span>
               <span
                 >{{
-                  nodepoolForm?.get('price')?.value?.price * nodepoolForm?.get('maxNodes')?.value * 12
+                  nodepoolForm?.get('price')?.value?.price * nodepoolForm?.get('autoscaling')?.get('maxReplicas')?.value * 12
                     | currency: 'NOK' : 'symbol-narrow' : '4.2-2' : 'no'
                 }}
               </span>
@@ -87,10 +89,11 @@
         <tr>
           <td class="align-top">{{ 'pages.clusters.details.nodePools.createorupdate.form.estimatedPricePrMonth' | translate }}</td>
           <td>
-            <div class="flex gap-3 font-bold">
+            <div class="gap-3 font-bold flex">
               <span
                 >{{
-                  nodepoolForm?.get('price')?.value?.price * nodepoolForm?.get('minNodes')?.value | currency: 'NOK' : 'symbol-narrow' : '4.2-2' : 'no'
+                  nodepoolForm?.get('price')?.value?.price * nodepoolForm?.get('autoscaling')?.get('minReplicas')?.value
+                    | currency: 'NOK' : 'symbol-narrow' : '4.2-2' : 'no'
                 }}
               </span>
             </div>
@@ -99,10 +102,10 @@
         <tr>
           <td class="align-top">{{ 'pages.clusters.details.nodePools.createorupdate.form.estimatedPricePrYear' | translate }}</td>
           <td>
-            <div class="flex gap-3 font-bold">
+            <div class="gap-3 font-bold flex">
               <span
                 >{{
-                  nodepoolForm?.get('price')?.value?.price * nodepoolForm?.get('minNodes')?.value * 12
+                  nodepoolForm?.get('price')?.value?.price * nodepoolForm?.get('autoscaling')?.get('minNodes')?.value * 12
                     | currency: 'NOK' : 'symbol-narrow' : '4.2-2' : 'no'
                 }}
               </span>
@@ -113,7 +116,3 @@
     </tbody>
   </table>
 </div>
-
-<!-- <div class="border-1 border-gray-400 bg-black">
-  <pre>{{ nodepoolForm?.value | json }}</pre>
-</div> -->

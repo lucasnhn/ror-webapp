@@ -12,25 +12,26 @@
     filterBy="displayName"
   >
     <ng-template pTemplate="selectedItem" let-resourceType>
-      <div class="align-items-center flex gap-2">
+      <div class="align-items-center gap-2 flex">
         <div>{{ resourceType?.displayName }}</div>
       </div>
     </ng-template>
     <ng-template let-resourceType pTemplate="item">
-      <div class="align-items-center flex gap-2">
+      <div class="align-items-center gap-2 flex">
         <div>{{ resourceType?.displayName }}</div>
       </div>
     </ng-template>
   </p-select>
-  <p-select
-    *ngIf="showClusterDropdown && clusterId === undefined"
-    [(ngModel)]="selectedCluster"
-    [options]="clusters"
-    optionLabel="clusterName"
-    [showClear]="true"
-    placeholder="{{ 'pages.resources.filter.cluster.placeholder' | translate }}"
-    (onChange)="selectedClusterIdChange($event)"
-  ></p-select>
+  @if (showClusterDropdown && clusterId === undefined) {
+    <p-select
+      [(ngModel)]="selectedCluster"
+      [options]="clusters"
+      optionLabel="clusterName"
+      [showClear]="true"
+      placeholder="{{ 'pages.resources.filter.cluster.placeholder' | translate }}"
+      (onChange)="selectedClusterIdChange($event)"
+    ></p-select>
+  }
   <button (click)="resetFilter()">
     {{ 'common.reset' | translate }}
   </button>

@@ -1,13 +1,79 @@
-<div class="grid space-y-8 lg:gap-8 lg:space-y-0">
-  <div class="dark:bg-darker m-3 flex items-center justify-between overflow-x-auto rounded-md bg-white">
-    <div class="dark:bg-darker col-span-2 w-full overflow-x-auto rounded-md bg-white">
-      <div class="dark:border-primary flex items-center justify-between border-b p-4">
-        <h4 class="dark:text-light text-lg font-semibold text-gray-500">{{ 'pages.clusters.details.nodePools.title' | translate }}</h4>
+<div class="space-y-8 lg:gap-8 lg:space-y-0 grid">
+  <div class="dark:bg-darker m-3 rounded-md bg-white flex items-center justify-between overflow-x-auto">
+    <div class="dark:bg-darker rounded-md bg-white col-span-2 w-full overflow-x-auto">
+      <div class="dark:border-primary p-3 flex justify-between border-b">
+        <div class="flex">
+          <h4 class="dark:text-light text-lg font-semibold text-gray-500">{{ 'pages.clusters.details.nodePools.title' | translate }}</h4>
+          @if (!loadedFromResources) {
+            <span class="ml-2 flex"
+              >(<i-lucide class="text-red-800 dark:text-red-300" [img]="asteriskIcon"></i-lucide>
+              {{ 'pages.clusters.details.nodePools.noteditable' | translate }})</span
+            >
+          }
+        </div>
+        <span class="flex-grow"></span>
+
+        <a
+          (click)="fetchKubernetesClusterResource()"
+          class="hover:bg-primary-dark focus:ring-primary dark:focus:ring-offset-dark ml-2 rounded-md bg-green-700 px-4 py-2 text-sm text-white focus:ring-offset-white cursor-pointer focus:ring focus:ring-offset-1 focus:outline-none"
+        >
+          {{ 'common.refresh' | translate }}
+        </a>
       </div>
       <div class="p-4">
         <div class="">
           <div class="overflow-x-auto">
-            <app-cluster-nodepool-list [cluster]="cluster" [nodepools]="getCluster()?.topology?.nodePools"></app-cluster-nodepool-list>
+            @if (clusterResourceSet$ | async; as resourceSet) {
+              @if (!showNodepoolEditor) {
+                <app-cluster-nodepool-list
+                  [editable]="isNodepoolEditable"
+                  [nodepools]="nodepools"
+                  (onEdit)="editNodepool($event)"
+                  (onDelete)="deleteNodepool($event)"
+                ></app-cluster-nodepool-list>
+              } @else {
+                <app-cluster-nodepool-createorupdate
+                  (close)="toggleNodepoolEditor()"
+                  [cluster]="cluster"
+                  [nodepool]="selectedNodepool"
+                  (onCreate)="createOrUpdateNodepool($event)"
+                  (onUpdate)="createOrUpdateNodepool($event)"
+                ></app-cluster-nodepool-createorupdate>
+              }
+            } @else {
+              @if (isLoading === true) {
+                <div class="p-8 flex h-full w-full items-center justify-center">
+                  <app-spinner></app-spinner>
+                  <span class="ml-2 animate-bounce">{{ 'common.fetching' | translate }}</span>
+                </div>
+              } @else if (clusterResourceSetFetchError) {
+                <div class="my-4 rounded-md bg-red-200 px-6 py-4 text-lg mx-auto flex items-center">
+                  <span class="p-2 text-red-800"> {{ 'common.errorLoading' | translate }} </span>
+                  <button class="btn text-black" (click)="fetchKubernetesClusterResource()">{{ 'common.tryAgain' | translate }}</button>
+                </div>
+              } @else if (!clusterResource && cluster?.topology?.nodePools?.length > 0) {
+                <app-cluster-nodepool-list
+                  [nodepools]="nodepools"
+                  [editable]="false"
+                  (onEdit)="editNodepool($event)"
+                  (onDelete)="deleteNodepool($event)"
+                ></app-cluster-nodepool-list>
+              } @else if (!clusterResource) {
+                <div class="my-4 rounded-md bg-yellow-100 px-6 py-4 text-lg mx-auto flex items-center">
+                  <span class="p-2 text-yellow-800">{{ 'common.missing' | translate }}</span>
+                  <button class="btn ml-2 rounded bg-blue-500 px-4 py-2 text-white hover:bg-blue-600" (click)="fetchKubernetesClusterResource()">
+                    {{ 'common.tryAgain' | translate }}
+                  </button>
+                </div>
+              } @else {
+                <div class="my-4 rounded-md bg-yellow-100 px-6 py-4 text-lg mx-auto flex items-center">
+                  <span class="p-2 text-yellow-800">{{ 'common.missing' | translate }}</span>
+                  <button class="btn ml-2 rounded bg-blue-500 px-4 py-2 text-white hover:bg-blue-600" (click)="fetchKubernetesClusterResource()">
+                    {{ 'common.tryAgain' | translate }}
+                  </button>
+                </div>
+              }
+            }
           </div>
         </div>
       </div>

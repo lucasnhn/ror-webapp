@@ -1,11 +1,11 @@
 <form [formGroup]="clusterForm">
-  <div class="w-full md:w-1/2">
+  <div class="md:w-1/2 w-full">
     <app-summary [value]="clusterForm?.value" (gotoStep)="linkToStep($event)"></app-summary>
   </div>
   <div class="mt-3 flex justify-start">
     <a
       (click)="prevSteps()"
-      class="hover:bg-primary-dark focus:ring-primary dark:focus:ring-offset-dark delay-50 float-left flex-none rounded-md bg-gray-600 px-4 py-2 text-sm text-white transition duration-300 ease-in-out hover:-translate-y-1 hover:scale-110 focus:outline-none focus:ring focus:ring-offset-1 focus:ring-offset-white"
+      class="hover:bg-primary-dark focus:ring-primary dark:focus:ring-offset-dark rounded-md bg-gray-600 px-4 py-2 text-sm text-white ease-in-out hover:-translate-y-1 focus:ring-offset-white float-left flex-none transition delay-50 duration-300 hover:scale-110 focus:ring focus:ring-offset-1 focus:outline-none"
     >
       <span>{{ 'common.previous' | translate }}</span>
     </a>
@@ -13,18 +13,18 @@
     <button
       [disabled]="!validForm()"
       (click)="createCluster()"
-      class="hover:bg-primary-dark focus:ring-primary dark:focus:ring-offset-dark delay-50 float-left flex-none rounded-md bg-green-700 px-4 py-2 text-sm text-white transition duration-300 ease-in-out hover:-translate-y-1 hover:scale-110 focus:outline-none focus:ring focus:ring-offset-1 focus:ring-offset-white disabled:cursor-not-allowed disabled:bg-gray-900 disabled:opacity-25 disabled:hover:bg-gray-900"
+      class="hover:bg-primary-dark focus:ring-primary dark:focus:ring-offset-dark rounded-md bg-green-700 px-4 py-2 text-sm text-white ease-in-out hover:-translate-y-1 focus:ring-offset-white disabled:bg-gray-900 disabled:hover:bg-gray-900 float-left flex-none transition delay-50 duration-300 hover:scale-110 focus:ring focus:ring-offset-1 focus:outline-none disabled:cursor-not-allowed disabled:opacity-25"
     >
       <span>{{ 'common.create' | translate }}</span>
     </button>
   </div>
-  <ng-container *ngIf="createError">
-    <div class="mx-auto my-4 flex flex-col items-center rounded-md px-6 py-4 text-lg">
+  @if (createError) {
+    <div class="my-4 rounded-md px-6 py-4 text-lg mx-auto flex flex-col items-center">
       <span class="bg-red-200 p-2 dark:bg-red-900"> {{ 'pages.create.cluster.steps.summary.errorSubmit' | translate }} </span>
-      <div class="flex flex-col dark:text-white">
+      <div class="dark:text-white flex flex-col">
         <span>{{ createError?.status }} {{ createError?.statusText }}</span>
         <span>{{ createError?.error?.message }}</span>
       </div>
     </div>
-  </ng-container>
+  }
 </form>

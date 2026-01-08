@@ -1,152 +1,132 @@
-<ng-container [ngSwitch]="true">
-  <div
-    *ngSwitchCase="
-      providerTypeOrName === 'tanzu' || providerTypeOrName === 'Tanzu' || providerTypeOrName === 'Privat sky' || providerTypeOrName === 'Privat Sky'
-    "
-    class="flex gap-2"
-  >
-    <img [ngClass]="iconSize === '' ? 'w-6' : iconSize" src="/assets/icons/tanzu/tanzu.png" alt="Tanzu" width="6" height="6" /><span
-      *ngIf="showText"
-      >{{ providerTypeOrName | titlecase }}</span
-    >
-  </div>
-  <div *ngSwitchCase="providerTypeOrName === 'vsphere' || providerTypeOrName === 'Vsphere' || providerTypeOrName === 'VSHPERE'" class="flex gap-2">
-    <svg [ngClass]="iconSize === '' ? 'w-6' : iconSize" version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-      <path
-        fill="#00C1D5"
-        d="M60.3,2.3H20.2c0,0-15.8,0.8-18,18v86.3c0,0,1.1,17.3,19.1,19.1h35.1l5.3-5.3H21.9c0,0-12.6-1.6-14.2-14.2
-      V21.4c0,0-0.5-12.8,14-14h33.9L60.3,2.3z"
-      />
-      <path
-        fill="#78BD20"
-        d="M67.7,125.7h40.1c0,0,15.8-0.8,18-18V21.4c0,0-1.1-17.3-19.1-19.1H71.7l-5.3,5.3h39.7c0,0,12.6,1.6,14.2,14.2
-      v84.8c0,0,0.5,12.8-14,14H72.5L67.7,125.7z"
-      />
-      <g fill="#0091DA">
-        <path
-          d="M100.1,109.9C100.1,109.9,100,109.9,100.1,109.9H47.6c-6.5,0-8.8-5.8-9.1-8.9l0-0.2V46.8
-        c0-7.3,6.3-9.5,9.6-9.6l0.1,0l52.7,0.2c6.6,0,9,6,9.3,9.1l0,0.2v53c0,3-0.9,5.5-2.8,7.3C104.6,109.8,100.7,109.9,100.1,109.9z
-         M42.5,100.6c0.1,0.8,0.9,5.3,5.1,5.3h52.5c0.1,0,2.8,0,4.6-1.7c1-1,1.5-2.5,1.5-4.4V46.9c-0.1-0.9-1-5.5-5.4-5.5l-52.6-0.2
-        c-0.7,0-5.7,0.5-5.7,5.6V100.6z"
-        />
-        <path
-          d="M33.2,85.4h-7c-3.9,0-4.6-4.1-4.8-4.9V26.7c0-4.8,4.5-5.2,5.3-5.3l52.7,0.2h0c4,0,4.8,4.3,5,5.1v5.5h4.8v-5.6
-        l0-0.3c-0.4-3.3-2.9-9.5-9.7-9.5l-52.8-0.2c-3.4,0.1-9.9,2.4-9.9,10v53.9l0,0.3c0.3,3.2,2.8,9.3,9.5,9.3l7,0V85.4z"
-        />
-      </g>
-    </svg>
-    <span *ngIf="showText">{{ providerTypeOrName | titlecase }}</span>
-  </div>
-  <div *ngSwitchCase="providerTypeOrName === 'k3d' || providerTypeOrName === 'K3d' || providerTypeOrName === 'K3D'" class="flex gap-2">
-    <img
-      *ngIf="showIcon"
-      [ngClass]="iconSize === '' ? 'w-6' : iconSize"
-      src="/assets/icons/k3d/k3d_logo_black_blue.svg"
-      width="6"
-      height="6"
-      alt="K3D"
-    /><span *ngIf="showText">{{ providerTypeOrName | titlecase }}</span>
-  </div>
-  <div *ngSwitchCase="providerTypeOrName === 'kind' || providerTypeOrName === 'KIND' || providerTypeOrName === 'Kind'" class="flex gap-2">
-    <img *ngIf="showIcon" [ngClass]="iconSize === '' ? 'w-6' : iconSize" src="/assets/icons/kind/kind-logo.png" width="6" height="6" alt="K3D" /><span
-      *ngIf="showText"
-      >{{ providerTypeOrName | titlecase }}</span
-    >
-  </div>
-  <div *ngSwitchCase="providerTypeOrName === 'talos' || providerTypeOrName === 'TALOS' || providerTypeOrName === 'Talos'" class="flex gap-2">
-    <img
-      *ngIf="showIcon"
-      [ngClass]="iconSize === '' ? 'w-6' : iconSize"
-      src="/assets/icons/talos/talos-logo.svg"
-      width="6"
-      height="6"
-      alt="K3D"
-    /><span *ngIf="showText">{{ providerTypeOrName | titlecase }}</span>
-  </div>
-  <div
-    *ngSwitchCase="providerTypeOrName === 'azure' || providerTypeOrName === 'Azure' || providerTypeOrName === 'AKS' || providerTypeOrName === 'aks'"
-    class="flex gap-2"
-  >
-    <svg [ngClass]="iconSize === '' ? 'w-6' : iconSize" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" *ngIf="showIcon">
-      <defs>
-        <linearGradient
-          id="e399c19f-b68f-429d-b176-18c2117ff73c"
-          x1="-1032.172"
-          x2="-1059.213"
-          y1="145.312"
-          y2="65.426"
-          gradientTransform="matrix(1 0 0 -1 1075 158)"
-          gradientUnits="userSpaceOnUse"
+@switch (true) {
+  @case (
+    providerTypeOrName === 'tanzu' || providerTypeOrName === 'Tanzu' || providerTypeOrName === 'Privat sky' || providerTypeOrName === 'Privat Sky'
+  ) {
+    <div class="gap-2 flex">
+      <img [ngClass]="iconSize === '' ? 'w-6' : iconSize" src="/assets/icons/tanzu/tanzu.png" alt="Tanzu" width="6" height="6" />
+      @if (showText) {
+        <span>{{ providerTypeOrName | titlecase }}</span>
+      }
+    </div>
+  }
+  @case (providerTypeOrName === 'k3d' || providerTypeOrName === 'K3d' || providerTypeOrName === 'K3D') {
+    <div class="gap-2 flex">
+      @if (showIcon) {
+        <img [ngClass]="iconSize === '' ? 'w-6' : iconSize" src="/assets/icons/k3d/k3d_logo_black_blue.svg" width="6" height="6" alt="K3D" />
+      }
+      @if (showText) {
+        <span>{{ providerTypeOrName | titlecase }}</span>
+      }
+    </div>
+  }
+  @case (providerTypeOrName === 'kind' || providerTypeOrName === 'KIND' || providerTypeOrName === 'Kind') {
+    <div class="gap-2 flex">
+      @if (showIcon) {
+        <img [ngClass]="iconSize === '' ? 'w-6' : iconSize" src="/assets/icons/kind/kind-logo.png" width="6" height="6" alt="K3D" />
+      }
+      @if (showText) {
+        <span>{{ providerTypeOrName | titlecase }}</span>
+      }
+    </div>
+  }
+  @case (providerTypeOrName === 'talos' || providerTypeOrName === 'TALOS' || providerTypeOrName === 'Talos') {
+    <div class="gap-2 flex">
+      @if (showIcon) {
+        <img [ngClass]="iconSize === '' ? 'w-6' : iconSize" src="/assets/icons/talos/talos-logo.svg" width="6" height="6" alt="K3D" />
+      }
+      @if (showText) {
+        <span>{{ providerTypeOrName | titlecase }}</span>
+      }
+    </div>
+  }
+  @case (providerTypeOrName === 'azure' || providerTypeOrName === 'Azure' || providerTypeOrName === 'AKS' || providerTypeOrName === 'aks') {
+    <div class="gap-2 flex">
+      @if (showIcon) {
+        <svg [ngClass]="iconSize === '' ? 'w-6' : iconSize" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient
+              id="e399c19f-b68f-429d-b176-18c2117ff73c"
+              x1="-1032.172"
+              x2="-1059.213"
+              y1="145.312"
+              y2="65.426"
+              gradientTransform="matrix(1 0 0 -1 1075 158)"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="0" stop-color="#114a8b" />
+              <stop offset="1" stop-color="#0669bc" />
+            </linearGradient>
+            <linearGradient
+              id="ac2a6fc2-ca48-4327-9a3c-d4dcc3256e15"
+              x1="-1023.725"
+              x2="-1029.98"
+              y1="108.083"
+              y2="105.968"
+              gradientTransform="matrix(1 0 0 -1 1075 158)"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="0" stop-opacity=".3" />
+              <stop offset=".071" stop-opacity=".2" />
+              <stop offset=".321" stop-opacity=".1" />
+              <stop offset=".623" stop-opacity=".05" />
+              <stop offset="1" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient
+              id="a7fee970-a784-4bb1-af8d-63d18e5f7db9"
+              x1="-1027.165"
+              x2="-997.482"
+              y1="147.642"
+              y2="68.561"
+              gradientTransform="matrix(1 0 0 -1 1075 158)"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="0" stop-color="#3ccbf4" />
+              <stop offset="1" stop-color="#2892df" />
+            </linearGradient>
+          </defs>
+          <path
+            fill="url(#e399c19f-b68f-429d-b176-18c2117ff73c)"
+            d="M33.338 6.544h26.038l-27.03 80.087a4.152 4.152 0 0 1-3.933 2.824H8.149a4.145 4.145 0 0 1-3.928-5.47L29.404 9.368a4.152 4.152 0 0 1 3.934-2.825z"
+          />
+          <path fill="#0078d4" d="M71.175 60.261h-41.29a1.911 1.911 0 0 0-1.305 3.309l26.532 24.764a4.171 4.171 0 0 0 2.846 1.121h23.38z" />
+          <path
+            fill="url(#ac2a6fc2-ca48-4327-9a3c-d4dcc3256e15)"
+            d="M33.338 6.544a4.118 4.118 0 0 0-3.943 2.879L4.252 83.917a4.14 4.14 0 0 0 3.908 5.538h20.787a4.443 4.443 0 0 0 3.41-2.9l5.014-14.777 17.91 16.705a4.237 4.237 0 0 0 2.666.972H81.24L71.024 60.261l-29.781.007L59.47 6.544z"
+          />
+          <path
+            fill="url(#a7fee970-a784-4bb1-af8d-63d18e5f7db9)"
+            d="M66.595 9.364a4.145 4.145 0 0 0-3.928-2.82H33.648a4.146 4.146 0 0 1 3.928 2.82l25.184 74.62a4.146 4.146 0 0 1-3.928 5.472h29.02a4.146 4.146 0 0 0 3.927-5.472z"
+          />
+        </svg>
+      }
+      @if (showText) {
+        <span>{{ providerTypeOrName | titlecase }}</span>
+      }
+    </div>
+  }
+  @default {
+    <div class="gap-2 dark:fill-white flex">
+      @if (showIcon) {
+        <svg
+          [ngClass]="iconSize === '' ? 'w-6' : iconSize"
+          version="1.1"
+          xmlns="http://www.w3.org/2000/svg"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          viewBox="0 0 302.967 302.967"
         >
-          <stop offset="0" stop-color="#114a8b" />
-          <stop offset="1" stop-color="#0669bc" />
-        </linearGradient>
-        <linearGradient
-          id="ac2a6fc2-ca48-4327-9a3c-d4dcc3256e15"
-          x1="-1023.725"
-          x2="-1029.98"
-          y1="108.083"
-          y2="105.968"
-          gradientTransform="matrix(1 0 0 -1 1075 158)"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop offset="0" stop-opacity=".3" />
-          <stop offset=".071" stop-opacity=".2" />
-          <stop offset=".321" stop-opacity=".1" />
-          <stop offset=".623" stop-opacity=".05" />
-          <stop offset="1" stop-opacity="0" />
-        </linearGradient>
-        <linearGradient
-          id="a7fee970-a784-4bb1-af8d-63d18e5f7db9"
-          x1="-1027.165"
-          x2="-997.482"
-          y1="147.642"
-          y2="68.561"
-          gradientTransform="matrix(1 0 0 -1 1075 158)"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop offset="0" stop-color="#3ccbf4" />
-          <stop offset="1" stop-color="#2892df" />
-        </linearGradient>
-      </defs>
-      <path
-        fill="url(#e399c19f-b68f-429d-b176-18c2117ff73c)"
-        d="M33.338 6.544h26.038l-27.03 80.087a4.152 4.152 0 0 1-3.933 2.824H8.149a4.145 4.145 0 0 1-3.928-5.47L29.404 9.368a4.152 4.152 0 0 1 3.934-2.825z"
-      />
-      <path fill="#0078d4" d="M71.175 60.261h-41.29a1.911 1.911 0 0 0-1.305 3.309l26.532 24.764a4.171 4.171 0 0 0 2.846 1.121h23.38z" />
-      <path
-        fill="url(#ac2a6fc2-ca48-4327-9a3c-d4dcc3256e15)"
-        d="M33.338 6.544a4.118 4.118 0 0 0-3.943 2.879L4.252 83.917a4.14 4.14 0 0 0 3.908 5.538h20.787a4.443 4.443 0 0 0 3.41-2.9l5.014-14.777 17.91 16.705a4.237 4.237 0 0 0 2.666.972H81.24L71.024 60.261l-29.781.007L59.47 6.544z"
-      />
-      <path
-        fill="url(#a7fee970-a784-4bb1-af8d-63d18e5f7db9)"
-        d="M66.595 9.364a4.145 4.145 0 0 0-3.928-2.82H33.648a4.146 4.146 0 0 1 3.928 2.82l25.184 74.62a4.146 4.146 0 0 1-3.928 5.472h29.02a4.146 4.146 0 0 0 3.927-5.472z"
-      />
-    </svg>
-    <span *ngIf="showText">{{ providerTypeOrName | titlecase }}</span>
-  </div>
-  <div *ngSwitchDefault class="flex gap-2 dark:fill-white">
-    <svg
-      *ngIf="showIcon"
-      [ngClass]="iconSize === '' ? 'w-6' : iconSize"
-      version="1.1"
-      xmlns="http://www.w3.org/2000/svg"
-      xmlns:xlink="http://www.w3.org/1999/xlink"
-      viewBox="0 0 302.967 302.967"
-    >
-      <g>
-        <g>
-          <g>
-            <path
-              d="M151.483,302.967C67.956,302.967,0,235.017,0,151.483S67.956,0,151.483,0
-				s151.483,67.956,151.483,151.483S235.017,302.967,151.483,302.967z M151.483,24.416c-70.066,0-127.067,57.001-127.067,127.067
-				s57.001,127.067,127.067,127.067s127.067-57.001,127.067-127.067S221.555,24.416,151.483,24.416z"
-            />
-          </g>
           <g>
             <g>
-              <path
-                d="M116.586,118.12c1.795-4.607,4.297-8.588,7.511-11.961c3.225-3.389,7.114-6.016,11.667-7.898
+              <g>
+                <path
+                  d="M151.483,302.967C67.956,302.967,0,235.017,0,151.483S67.956,0,151.483,0
+				s151.483,67.956,151.483,151.483S235.017,302.967,151.483,302.967z M151.483,24.416c-70.066,0-127.067,57.001-127.067,127.067
+				s57.001,127.067,127.067,127.067s127.067-57.001,127.067-127.067S221.555,24.416,151.483,24.416z"
+                />
+              </g>
+              <g>
+                <g>
+                  <path
+                    d="M116.586,118.12c1.795-4.607,4.297-8.588,7.511-11.961c3.225-3.389,7.114-6.016,11.667-7.898
 					c4.547-1.904,9.633-2.845,15.262-2.845c7.261,0,13.32,0.995,18.183,2.997c4.857,1.996,8.768,4.482,11.738,7.441
 					c2.964,2.97,5.091,6.168,6.369,9.584c1.273,3.432,1.915,6.636,1.915,9.595c0,4.901-0.642,8.947-1.915,12.118
 					c-1.278,3.171-2.866,5.88-4.759,8.131c-1.898,2.252-3.987,4.172-6.293,5.755c-2.295,1.588-4.471,3.171-6.516,4.759
@@ -156,13 +136,17 @@
 					c0-4.705-1.148-8.18-3.454-10.427c-2.295-2.257-5.493-3.378-9.589-3.378c-2.758,0-5.134,0.533-7.131,1.605
 					s-3.628,2.513-4.911,4.302c-1.278,1.795-2.225,3.894-2.834,6.288c-0.615,2.415-0.919,4.982-0.919,7.756h-22.55
 					C113.85,127.785,114.791,122.732,116.586,118.12z M162.536,183.938v23.616h-24.09v-23.616H162.536z"
-              />
+                  />
+                </g>
+              </g>
             </g>
           </g>
-        </g>
-      </g>
-    </svg>
-    <span *ngIf="showText">{{ 'common.unknown' | translate }}</span>
-    <!-- <span>{{ providerTypeOrName }}</span> -->
-  </div>
-</ng-container>
+        </svg>
+      }
+      @if (showText) {
+        <span>{{ 'common.unknown' | translate }}</span>
+      }
+      <!-- <span>{{ providerTypeOrName }}</span> -->
+    </div>
+  }
+}
