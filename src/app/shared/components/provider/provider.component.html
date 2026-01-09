@@ -1,4 +1,15 @@
 @switch (true) {
+  <!-- vms can have vsphere provider, in which case format will use the tanzu style -->
+  @case (
+    providerTypeOrName === 'vsphere' || providerTypeOrName === 'Vsphere'
+  ) {
+    <div class="gap-2 flex">
+      <img [ngClass]="iconSize === '' ? 'w-6' : iconSize" src="/assets/icons/tanzu/tanzu.png" alt="Tanzu" width="6" height="6" />
+      @if (showText) {
+        <span>{{ providerTypeOrName | titlecase }}</span>
+      }
+    </div>
+  }
   @case (
     providerTypeOrName === 'tanzu' || providerTypeOrName === 'Tanzu' || providerTypeOrName === 'Privat sky' || providerTypeOrName === 'Privat Sky'
   ) {
