@@ -69,14 +69,13 @@
               <tr class="hover:bg-grey-light">
                 <td class="px-2 py-1">{{ 'pages.virtualmachines.details.metadata.tags' | translate }}</td>
                 <td class="px-2 py-1">
-                  @for (tag of virtualmachine?.virtualmachine?.status?.tags; track tag) {
-                    @if (tag.description) {
+                  @for (tag of virtualmachine?.virtualmachine?.status?.tags | keyvalue; track tag.key) {
+                    @if (tag.value?.description) {
                       <p-badge
                         class="ml-1"
-                        value="{{ tag.key }} ({{ tag.value }})"
-                        [severity]="getRandomColor()"
-                        pInputText
-                        pTooltip="{{ tag.description }}"
+                        [value]="tag.key + ' (' + tag.value.value + ')'"
+                        severity="info"
+                        [pTooltip]="tag.value.description"
                         tooltipPosition="bottom"
                       ></p-badge>
                     }

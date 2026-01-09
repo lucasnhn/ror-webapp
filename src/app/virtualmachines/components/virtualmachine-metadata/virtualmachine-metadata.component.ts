@@ -3,6 +3,7 @@ import { Component, inject, Input } from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ProviderComponent } from '../../../shared/components/provider/provider.component';
 import { BadgeModule } from 'primeng/badge';
+import { KeyValuePipe } from '@angular/common';
 import { TooltipModule } from 'primeng/tooltip';
 import { ClipboardService } from 'ngx-clipboard';
 import { MessageService } from 'primeng/api';
@@ -11,7 +12,7 @@ import { TimePipe } from '../../../shared/pipes/time.pipe';
 @Component({
   selector: 'app-virtualmachine-metadata',
   standalone: true,
-  imports: [TranslateModule, ProviderComponent, BadgeModule, TooltipModule, TimePipe],
+  imports: [KeyValuePipe, TranslateModule, ProviderComponent, BadgeModule, TooltipModule, TimePipe],
   templateUrl: './virtualmachine-metadata.component.html',
   styleUrl: './virtualmachine-metadata.component.scss',
 })
