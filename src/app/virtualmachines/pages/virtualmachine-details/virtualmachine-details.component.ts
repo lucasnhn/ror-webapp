@@ -5,7 +5,6 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { Resource } from '@rork8s/ror-resources/models';
 import { catchError, finalize, Observable, tap } from 'rxjs';
-import { TabViewModule } from 'primeng/tabview';
 import { VirtualmachinesRawComponent } from '../../components/virtualmachines-raw/virtualmachines-raw.component';
 import { VirtualmachineMetadataComponent } from '../../components/virtualmachine-metadata/virtualmachine-metadata.component';
 import { VirtualmachineToolsComponent } from '../../components/virtualmachine-tools/virtualmachine-tools.component';
@@ -78,7 +77,7 @@ export class VirtualmachineDetailsComponent implements OnInit {
   private oauthService = inject(OAuthService);
   private virtualmachineService = inject(VirtualmachineService);
 
-  constructor(@Inject(PLATFORM_ID) private platformId: object) {}
+  constructor(@Inject(PLATFORM_ID) private platformId: object) { }
 
   ngOnInit() {
     const tab = this.activeRoute.snapshot.queryParams['tab'];

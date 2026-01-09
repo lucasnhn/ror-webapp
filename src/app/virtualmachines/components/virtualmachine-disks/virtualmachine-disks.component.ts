@@ -3,7 +3,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { DecimalPipe, LowerCasePipe, TitleCasePipe } from '@angular/common';
 import { ProgressBarModule } from 'primeng/progressbar';
 import { Resource } from '@rork8s/ror-resources/models';
-import { TabViewModule } from 'primeng/tabview';
+import { TabsModule } from 'primeng/tabs';
 import { TableModule } from 'primeng/table';
 import { ConfigService } from '../../../core/services/config.service';
 import { TooltipModule } from 'primeng/tooltip';
@@ -16,7 +16,7 @@ import { TrueFalseComponent } from '../../../shared/components';
     TranslateModule,
     DecimalPipe,
     ProgressBarModule,
-    TabViewModule,
+    TabsModule,
     TableModule,
     TitleCasePipe,
     LowerCasePipe,

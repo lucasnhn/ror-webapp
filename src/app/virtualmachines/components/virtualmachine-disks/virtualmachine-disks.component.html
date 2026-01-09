@@ -22,15 +22,27 @@
       </div>
       <div class="w-full overflow-x-auto">
         <div class="relative mb-3">
-          <p-tabView styleClass="tabview" [scrollable]="true">
-            <p-tabPanel>
-              <ng-template pTemplate="header">
+
+          <p-tabs value="0">
+
+            <p-tablist>
+              <p-tab value="0">
                 <div class="flex text-nowrap">
                   <i class="pi pi-table mt-1"></i>
                   <span class="ml-2">{{ 'pages.virtualmachines.details.disks.table' | translate }}</span>
                 </div>
-              </ng-template>
-              <ng-template pTemplate="content">
+              </p-tab>
+              <p-tab value="1">
+                <div class="flex text-nowrap">
+                  <i class="pi pi-list mt-1"></i>
+                  <span class="ml-2">{{ 'pages.virtualmachines.details.disks.list' | translate }}</span>
+                </div>
+              </p-tab>
+            </p-tablist>
+
+            <p-tabpanels>
+
+              <p-tabpanel value="0">
                 <div class="">
                   <div>
                     <div class="flex flex-col gap-4 rounded-md bg-white dark:bg-transparent">
@@ -48,9 +60,7 @@
                           [totalRecords]="virtualmachine?.virtualmachine?.status?.disks?.length"
                           [reorderableColumns]="true"
                           [showCurrentPageReport]="true"
-                          currentPageReportTemplate="{{ 'common.showing' | translate }} {first} {{ 'common.to' | translate | lowercase }} {last} {{
-                            'common.of' | translate | lowercase
-                          }} {totalRecords} {{ 'common.entries' | translate | lowercase }}"
+                          currentPageReportTemplate="{{ 'common.showing' | translate }} {first} {{ 'common.to' | translate | lowercase }} {last} {{ 'common.of' | translate | lowercase }} {totalRecords} {{ 'common.entries' | translate | lowercase }}"
                         >
                           <ng-template pTemplate="header">
                             <tr>
@@ -80,9 +90,7 @@
                               <th class="p-1">
                                 <p-columnFilter type="numeric" field="usageBytes" matchMode="contains" [showMenu]="false"></p-columnFilter>
                               </th>
-                              <th class="p-1">
-                                <!-- <p-columnFilter type="numeric" field="usageBytes" matchMode="contains" [showMenu]="false"></p-columnFilter> -->
-                              </th>
+                              <th class="p-1"></th>
                               <th class="p-1">
                                 <p-columnFilter type="text" field="type" matchMode="contains" [showMenu]="false"></p-columnFilter>
                               </th>
@@ -102,12 +110,9 @@
                                 </ng-template>
                               </td>
                               <td class="whitespace-nowrap px-6 py-4 text-sm font-light">
-                                <span
-                                  >{{ getDiskUsagePercentage(disk) | number: '1.0-2' }}% ({{
-                                    convertBytesToGigabytes(disk?.usageBytes) | number: '1.0-2'
-                                  }}
-                                  Gb / {{ convertBytesToGigabytes(disk.sizeBytes) | number: '1.0-2' }} Gb)</span
-                                >
+                                <span>
+                                  {{ getDiskUsagePercentage(disk) | number: '1.0-2' }}% ({{ convertBytesToGigabytes(disk?.usageBytes) | number: '1.0-2' }} Gb / {{ convertBytesToGigabytes(disk.sizeBytes) | number: '1.0-2' }} Gb)
+                                </span>
                               </td>
                               <td class="whitespace-nowrap px-6 py-4 text-sm font-light">
                                 <p-progressBar
@@ -129,17 +134,9 @@
                     </div>
                   </div>
                 </div>
-              </ng-template>
-            </p-tabPanel>
+              </p-tabpanel>
 
-            <p-tabPanel>
-              <ng-template pTemplate="header">
-                <div class="flex text-nowrap">
-                  <i class="pi pi-list mt-1"></i>
-                  <span class="ml-2">{{ 'pages.virtualmachines.details.disks.list' | translate }}</span>
-                </div>
-              </ng-template>
-              <ng-template pTemplate="content">
+              <p-tabpanel value="1">
                 <div class="">
                   <div>
                     <div class="flex flex-col gap-4 rounded-md bg-white dark:bg-transparent">
@@ -156,15 +153,11 @@
                                 </tr>
                                 <tr class="hover:bg-grey-light">
                                   <td class="px-2 py-1">{{ 'pages.virtualmachines.details.disks.mountpath' | translate }}</td>
-                                  <td class="px-2 py-1">
-                                    {{ disk?.name }}
-                                  </td>
+                                  <td class="px-2 py-1">{{ disk?.name }}</td>
                                 </tr>
                                 <tr class="hover:bg-grey-light">
                                   <td class="px-2 py-1">{{ 'pages.virtualmachines.details.disks.name' | translate }}</td>
-                                  <td class="px-2 py-1">
-                                    {{ getFileName(disk) }}
-                                  </td>
+                                  <td class="px-2 py-1">{{ getFileName(disk) }}</td>
                                 </tr>
                                 @if (disk?.isMounted) {
                                   <tr class="hover:bg-grey-light">
@@ -180,20 +173,15 @@
                                   <tr class="hover:bg-grey-light">
                                     <td class="px-2 py-1">{{ 'pages.virtualmachines.details.disks.usage' | translate }}</td>
                                     <td class="px-2 py-1">
-                                      <span
-                                        >{{ getDiskUsagePercentage(disk) | number: '1.0-2' }}% ({{
-                                          convertBytesToGigabytes(disk?.usageBytes) | number: '1.0-2'
-                                        }}
-                                        Gb / {{ convertBytesToGigabytes(disk.sizeBytes) | number: '1.0-2' }} Gb)</span
-                                      >
+                                      <span>
+                                        {{ getDiskUsagePercentage(disk) | number: '1.0-2' }}% ({{ convertBytesToGigabytes(disk?.usageBytes) | number: '1.0-2' }} Gb / {{ convertBytesToGigabytes(disk.sizeBytes) | number: '1.0-2' }} Gb)
+                                      </span>
                                     </td>
                                   </tr>
                                 }
                                 <tr class="hover:bg-grey-light">
                                   <td class="px-2 py-1">{{ 'pages.virtualmachines.details.disks.type' | translate }}</td>
-                                  <td class="px-2 py-1">
-                                    {{ disk?.type }}
-                                  </td>
+                                  <td class="px-2 py-1">{{ disk?.type }}</td>
                                 </tr>
                               </tbody>
                             </table>
@@ -203,9 +191,11 @@
                     </div>
                   </div>
                 </div>
-              </ng-template>
-            </p-tabPanel>
-          </p-tabView>
+              </p-tabpanel>
+
+            </p-tabpanels>
+          </p-tabs>
+
         </div>
       </div>
     </div>
