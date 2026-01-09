@@ -4,7 +4,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { ResourcesV2QueryService } from '../../../resourcesv2/services/resources-v2-query.service';
 import { Resource, ResourceQuery } from '@rork8s/ror-resources/models';
 import { SharedModule } from 'primeng/api';
-import { SidebarModule } from 'primeng/sidebar';
+import { DrawerModule } from 'primeng/drawer';
 import { ResourceV2DetailsComponent } from '../../../resourcesv2/components/resource-v2-details/resource-v2-details.component';
 import { ResourcesV2ListComponent } from '../../../resourcesv2/components/resources-v2-list/resources-v2-list.component';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -15,7 +15,7 @@ import { AclAccess, AclScopes } from '../../../core/models/acl-scopes';
 @Component({
   selector: 'app-virtualmachines',
   standalone: true,
-  imports: [CommonModule, TranslateModule, ResourcesV2ListComponent, SidebarModule, ResourceV2DetailsComponent, SharedModule, AsyncPipe],
+  imports: [CommonModule, TranslateModule, ResourcesV2ListComponent, DrawerModule, ResourceV2DetailsComponent, SharedModule, AsyncPipe],
   templateUrl: './virtualmachines.component.html',
   styleUrl: './virtualmachines.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
