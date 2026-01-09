@@ -19,7 +19,7 @@ export class VirtualmachineStatusComponent {
   @Input() virtualmachine: Resource | undefined;
 
   powerstates = PowerState;
-  confirmDialogPosition = 'right';
+  confirmDialogPosition: 'center' | 'top' | 'bottom' | 'left' | 'right' | 'topleft' | 'topright' | 'bottomleft' | 'bottomright' = 'center';
 
   private confirmationService = inject(ConfirmationService);
   private translateService = inject(TranslateService);
