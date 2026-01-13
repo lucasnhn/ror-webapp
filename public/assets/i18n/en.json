@@ -7,6 +7,7 @@
   },
   "common": {
     "refresh": "Refresh",
+    "viewDetails": "View Details",
     "ok": "Ok",
     "no": "No",
     "yes": "Yes",
@@ -1572,6 +1573,19 @@
         "empty": "No virtual machines"
       },
       "details": {
+          "vulnerabilities":
+  {
+    "title": "Vulnerabilities",
+    "table": "Table",
+    "list": "List",
+    "cve": "CVE ID",
+    "link": "Link",
+    "summary": "Summary",
+    "severity": "Severity",
+    "score": "Score",
+    "updated": "Last Updated"
+  },
+
         "title": "Virtual machine",
         "cpu": {
           "title": "CPU"

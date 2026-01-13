@@ -1,0 +1,170 @@
+<div class="grid space-y-8 lg:gap-8 lg:space-y-0" w-full>
+  <div class="dark:bg-darker flex w-full items-center justify-between overflow-x-auto rounded-md bg-white p-4">
+    <div class="dark:bg-darker col-span-2 w-full overflow-x-auto rounded-md bg-white">
+
+      <div class="dark:border-primary flex border-b p-4" *ngIf="{ info: vulnerabilityInfo$ | async } as obs">
+        <div class="flex items-center gap-2">
+          <h4 class="dark:text-light text-lg font-semibold text-gray-500">{{ 'pages.virtualmachines.details.vulnerabilities.title' | translate }}</h4>
+
+           @if(obs.info?.virtualmachinevulnerabilityinfo?.status?.severity) {
+            <span class="rounded px-2 py-0.5 text-xs font-bold text-white" [class]="getSeverityColorClass(obs.info?.virtualmachinevulnerabilityinfo?.status?.severity)">
+              {{ obs.info?.virtualmachinevulnerabilityinfo?.status?.severity | uppercase }}
+            </span>
+           }
+        </div>
+
+        <i class="pi pi-shield ml-2 text-xl text-green-700 dark:text-green-500"></i>
+      </div>
+
+      <div class="w-full overflow-x-auto">
+        <div class="relative mb-3">
+
+          <p-tabs value="0">
+            <p-tablist>
+              <p-tab value="0">
+                <div class="flex text-nowrap">
+                  <i class="pi pi-table mt-1"></i>
+                  <span class="ml-2">{{ 'pages.virtualmachines.details.vulnerabilities.table' | translate }}</span>
+                </div>
+              </p-tab>
+              <p-tab value="1">
+                <div class="flex text-nowrap">
+                  <i class="pi pi-list mt-1"></i>
+                  <span class="ml-2">{{ 'pages.virtualmachines.details.vulnerabilities.list' | translate }}</span>
+                </div>
+              </p-tab>
+            </p-tablist>
+
+            <p-tabpanels>
+
+              <p-tabpanel value="0">
+                <div class="">
+                  <div>
+                    <div class="flex flex-col gap-4 rounded-md bg-white dark:bg-transparent">
+                      <div class="">
+
+                        <p-table
+                          [value]="(vulnerabilityRows$ | async) || []"
+                          responsiveLayout="scroll"
+                          [rowHover]="true"
+                          [paginator]="true"
+                          [loading]="loading"
+                          loadingIcon="pi pi-spinner"
+                          [rows]="rows"
+                          [rowsPerPageOptions]="rowsPerPage"
+                          [showCurrentPageReport]="true"
+                          sortField="id"
+                          [sortOrder]="1"
+                          currentPageReportTemplate="{{ 'common.showing' | translate }} {first} {{ 'common.to' | translate | lowercase }} {last} {{ 'common.of' | translate | lowercase }} {totalRecords} {{ 'common.entries' | translate | lowercase }}"
+                        >
+                          <ng-template pTemplate="header">
+                            <tr>
+                              <th pSortableColumn="id" class="" style="width: 25%">
+                                <div class="flex items-center">
+                                  {{ 'pages.virtualmachines.details.vulnerabilities.cve' | translate }}
+                                  <p-sortIcon field="id"></p-sortIcon>
+                                </div>
+                              </th>
+                              <th class="">
+                                {{ 'pages.virtualmachines.details.vulnerabilities.link' | translate }}
+                              </th>
+                            </tr>
+
+                            <tr>
+                              <th class="p-1">
+                                <p-columnFilter type="text" field="id" matchMode="contains" [showMenu]="false"></p-columnFilter>
+                              </th>
+                              <th class="p-1"></th>
+                            </tr>
+                          </ng-template>
+
+                          <ng-template pTemplate="body" let-vuln>
+                            <tr class="h-10">
+                              <td class="h-10">
+                                <span class="font-medium text-red-800 dark:text-white">
+                                  {{ vuln.id }}
+                                </span>
+                              </td>
+                              <td class="h-10">
+                                <a
+                                  [href]="'https://nvd.nist.gov/vuln/detail/' + vuln.id"
+                                  target="_blank"
+                                  class="hover:bg-primary-dark focus:ring-primary dark:focus:ring-offset-dark rounded-md bg-green-700 px-4 py-2 text-sm text-white focus:outline-none focus:ring focus:ring-offset-1 focus:ring-offset-white"
+                                >
+                                  {{ 'common.viewDetails' | translate }}
+                                </a>
+                              </td>
+                            </tr>
+                          </ng-template>
+
+                          <ng-template pTemplate="emptymessage">
+                            <tr>
+                              <td colspan="2" class="text-center p-4">
+                                {{ 'common.emptyList' | translate }}
+                              </td>
+                            </tr>
+                          </ng-template>
+                        </p-table>
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </p-tabpanel>
+
+              <p-tabpanel value="1">
+                <div class="">
+                  <div>
+                    <div class="flex flex-col gap-4 rounded-md bg-white dark:bg-transparent">
+                      <div class="grid grid-cols-1 gap-4 p-4">
+                        <div *ngIf="vulnerabilityInfo$ | async as info" class="mb-4 rounded border p-4 shadow-sm dark:border-gray-700">
+                            <h5 class="mb-2 font-bold">{{ 'pages.virtualmachines.details.vulnerabilities.summary' | translate }}</h5>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <span class="block text-sm text-gray-500">{{ 'pages.virtualmachines.details.vulnerabilities.severity' | translate }}</span>
+                                    <span class="text-lg font-medium" [class]="getSeverityTextColor(info?.virtualmachinevulnerabilityinfo?.status?.hostSeverity)">
+                                      {{ info?.virtualmachinevulnerabilityinfo?.status?.hostSeverity || 'N/A' }}
+                                    </span>
+                                </div>
+                                <div>
+                                    <span class="block text-sm text-gray-500">{{ 'pages.virtualmachines.details.vulnerabilities.score' | translate }}</span>
+                                    <span class="text-lg font-medium">
+                                      {{ info?.virtualmachinevulnerabilityinfo?.status?.severityScore | number: '1.0-1' }}
+                                    </span>
+                                </div>
+                                <div>
+                                    <span class="block text-sm text-gray-500">{{ 'pages.virtualmachines.details.vulnerabilities.updated' | translate }}</span>
+                                    <span>
+                                      {{ (info?.virtualmachinevulnerabilityinfo?.status?.lastReportTime || 0) * 1000 | date:'medium' }}
+                                    </span>
+                                </div>
+                            </div>
+                         </div>
+                         @for (vuln of (vulnerabilityRows$ | async); track vuln.id) {
+                          <div class="mb-2 rounded border p-3 hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-800">
+                            <div class="flex items-center justify-between">
+                              <span class="font-medium">{{ vuln.id }}</span>
+                              <a
+                                  [href]="'https://nvd.nist.gov/vuln/detail/' + vuln.id"
+                                  target="_blank"
+                                  class="text-sm text-blue-600 hover:underline dark:text-blue-400"
+                                >
+                                  NIST <i class="pi pi-external-link text-[10px]"></i>
+                              </a>
+                            </div>
+                          </div>
+                        }
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </p-tabpanel>
+
+            </p-tabpanels>
+          </p-tabs>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

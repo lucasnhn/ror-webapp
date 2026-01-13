@@ -22,6 +22,7 @@ import { VirtualmachineCpuComponent } from '../../components/virtualmachine-cpu/
 import { VirtualmachinePriceComponent } from '../../components/virtualmachine-price/virtualmachine-price.component';
 import { VirtualmachineMemoryComponent } from '../../components/virtualmachine-memory/virtualmachine-memory.component';
 import { VirtualmachineMetricsComponent } from '../../components/virtualmachine-metrics/virtualmachine-metrics.component';
+import { VirtualmachineVulnerabilitiesComponent } from '../../components/virtualmachine-vulnerabilities/virtualmachine-vulnerabilities.component';
 import { ProviderComponent } from '../../../shared/components/provider/provider.component';
 import { Tabs, TabsModule } from 'primeng/tabs';
 
@@ -47,6 +48,7 @@ import { Tabs, TabsModule } from 'primeng/tabs';
     VirtualmachineMemoryComponent,
     VirtualmachinePriceComponent,
     VirtualmachineMetricsComponent,
+    VirtualmachineVulnerabilitiesComponent,
     NgClass,
   ],
   templateUrl: './virtualmachine-details.component.html',

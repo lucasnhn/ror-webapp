@@ -78,6 +78,12 @@
         <span class="ml-2">{{ 'pages.virtualmachines.details.raw.title' | translate }}</span>
       </div>
     </p-tab>
+    <p-tab [value]="8" [ngClass]="{ 'bg-green-500 text-white dark:bg-green-700 dark:text-white': activeTabIndex === 8 }">
+      <div class="flex text-nowrap">
+        <i class="pi pi-shield mt-1"></i>
+        <span class="ml-2">{{ 'pages.virtualmachines.details.vulnerabilities.title' | translate }}</span>
+      </div>
+    </p-tab>
   </p-tablist>
 
   <p-tabpanels>
@@ -102,6 +108,10 @@
                   </div>
 
                   <app-virtualmachine-disks class="mt-3" [virtualmachine]="virtualMachine"></app-virtualmachine-disks>
+                  <app-virtualmachine-vulnerabilities
+                class="mt-3"
+                [resource]="virtualMachine">
+              </app-virtualmachine-vulnerabilities>
                 </div>
               </div>
 
@@ -184,6 +194,17 @@
         <div class="dark:bg-darker flex flex-col rounded-md bg-white">
           <div class="flex flex-col p-3">
             <app-virtualmachines-raw [resource]="resource$ | async"></app-virtualmachines-raw>
+          </div>
+        </div>
+      </div>
+    </p-tabpanel>
+    <p-tabpanel [value]="8">
+      <div class="">
+        <div class="dark:bg-darker flex flex-col rounded-md bg-white">
+          <div class="flex flex-col p-3">
+            <app-virtualmachine-vulnerabilities
+              [resource]="virtualMachine">
+            </app-virtualmachine-vulnerabilities>
           </div>
         </div>
       </div>
