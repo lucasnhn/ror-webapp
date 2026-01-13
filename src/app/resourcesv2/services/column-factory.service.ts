@@ -116,7 +116,7 @@ export class ColumnFactoryService {
   getRORVirtualMachines(): ColumnDefinition[] {
     return [
       {
-        field: 'metadata.name',
+        field: 'virtualmachine.status.operatingSystem.hostName',
         header: 'Name',
         type: 'text',
         enabled: true,
